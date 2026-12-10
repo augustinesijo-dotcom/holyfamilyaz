@@ -5,20 +5,21 @@ A responsive, multipage static website for Holy Family Syro-Malabar Catholic Chu
 ## Pages
 
 - `public/index.html` — home
-- `public/about.html` — parish introduction
-- `public/worship.html` — worship and sacraments
+- `public/about.html` — parish history
+- `public/services.html` — church services and sacraments
 - `public/ministries.html` — parish ministries
-- `public/events.html` — news and events
+- `public/catechism.html` — formation
+- `public/i-am-new.html` — I Am New landing page
+- `public/welcome.html` — pastor welcome
+- `public/registration.html` — Catholic parish registration application
+- `public/giving.html` — giving
 - `public/contact.html` — contact and visitor information
 
-## Add parish photos
+## Manage parish pictures
 
-Copy your photos into `public/uploads/`. The homepage uses these optional filenames:
+Open `public/photo-manager.html` to select a church logo and ten parish pictures. The browser stores them locally and applies them to the homepage. For a public deployment, use approved pictures and publish the website files.
 
-- `church-hero.jpg` for the large welcome banner
-- `ministry-community.jpg` for ministry card backgrounds
-
-If either image is absent, a color background is shown instead. You can use other image names by changing the paths in `public/styles.css`.
+The current church logo is stored at `public/images/logo.svg`. Upload guidance is available in `public/images/uploads/README.txt`.
 
 ## Preview locally
 
@@ -38,4 +39,4 @@ Open `public/index.html` in a browser, or serve the project folder with any stat
 
 3. Use the Hosting URL shown after deployment. To connect a custom domain, add it in Firebase Hosting and follow its DNS instructions.
 
-Before publishing, confirm the parish's current worship schedule and contact details, then update `public/worship.html` and `public/contact.html`. Add current bulletin links and event dates to `public/events.html`.
+Before publishing, confirm the parish's current worship schedule and contact details, then update `public/services.html` and `public/contact.html`. Add current bulletin links and event dates to `public/events.html`.

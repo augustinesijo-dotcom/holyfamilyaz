@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manage Parish Pictures | Holy Family Syro-Malabar Catholic Church</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="address-banner"><div class="container"><a href="photo-manager.html">Manage Photos</a><a href="contact.html#find-us">3221 N 24th Street, Phoenix, AZ 85016</a></div></div>
+    <nav class="nav container" aria-label="Primary navigation">
+      <a class="brand" href="index.html"><img class="brand-logo" src="images/logo.svg" alt="Holy Family Syro-Malabar Catholic Church logo"><span><strong>Holy Family</strong><small>Syro-Malabar Catholic Church</small></span></a>
+      <ul id="nav-menu" class="nav-menu"><li><a href="i-am-new.html">I Am New</a></li><li><a href="how-do-i.html">How Do I?</a></li><li><a href="about.html">About</a></li><li><a href="services.html#sacraments">Sacraments</a></li><li><a href="catechism.html">Formation</a></li><li><a href="ministries.html">Parish Life</a></li><li><a href="giving.html">Giving</a></li><li><a href="contact.html">Stay Connected</a></li><li><a class="facebook-link" href="https://www.facebook.com/syromalabaraz" target="_blank" rel="noopener" aria-label="Facebook"><span class="facebook-icon" aria-hidden="true">f</span></a></li></ul>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="section container photo-manager">
+      <p class="eyebrow">Website Picture Manager</p>
+      <h1>Change parish pictures</h1>
+      <p>Select authorized JPG, PNG, or WebP pictures. The website will resize them for faster loading and save them in this browser.</p>
+      <form data-photo-manager>
+        <div class="photo-manager-grid">
+          <div class="photo-field"><label for="logo">Church logo picture</label><input id="logo" type="file" accept="image/jpeg,image/png,image/webp" data-photo-key="logo"><div class="photo-preview" data-preview="logo">No picture selected</div></div>
+          <div class="photo-field"><label for="parish-1">Parish picture 1</label><input id="parish-1" type="file" accept="image/jpeg,image/png,image/webp" data-photo-key="parish-1"><div class="photo-preview" data-preview="parish-1">No picture selected</div></div>
+          <div class="photo-field"><label for="parish-2">Parish picture 2</label><input id="parish-2" type="file" accept="image/jpeg,image/png,image/webp" data-photo-key="parish-2"><div class="photo-preview" data-preview="parish-2">No picture selected</div></div>
+          <div class="photo-field"><label for="parish-3">Parish picture 3</label><input id="parish-3" type="file" accept="image/jpeg,image/png,image/webp" data-photo-key="parish-3"><div class="photo-preview" data-preview="parish-3">No picture selected</div></div>
+          <div class="photo-field"><label for="parish-4">Parish picture 4</label><input id="parish-4" type="file" accept="image/jpeg,image/png,image/webp" data-photo-key="parish-4"><div class="photo-preview" data-preview="parish-4">No picture selected</div></div>
+          <div class="photo-field"><label for="parish-5">Parish picture 5</label><input id="parish-5" type="file" accept="image/jpeg,image/png,image/webp" data-photo-key="parish-5"><div class="photo-preview" data-preview="parish-5">No picture selected</div></div>
+          <div class="photo-field"><label for="parish-6">Parish picture 6</label><input id="parish-6" type="file" accept="image/jpeg,image/png,image/webp" data-photo-key="parish-6"><div class="photo-preview" data-preview="parish-6">No picture selected</div></div>
+          <div class="photo-field"><label for="parish-7">Parish picture 7</label><input id="parish-7" type="file" accept="image/jpeg,image/png,image/webp" data-photo-key="parish-7"><div class="photo-preview" data-preview="parish-7">No picture selected</div></div>
+          <div class="photo-field"><label for="parish-8">Parish picture 8</label><input id="parish-8" type="file" accept="image/jpeg,image/png,image/webp" data-photo-key="parish-8"><div class="photo-preview" data-preview="parish-8">No picture selected</div></div>
+          <div class="photo-field"><label for="parish-9">Parish picture 9</label><input id="parish-9" type="file" accept="image/jpeg,image/png,image/webp" data-photo-key="parish-9"><div class="photo-preview" data-preview="parish-9">No picture selected</div></div>
+          <div class="photo-field"><label for="parish-10">Parish picture 10</label><input id="parish-10" type="file" accept="image/jpeg,image/png,image/webp" data-photo-key="parish-10"><div class="photo-preview" data-preview="parish-10">No picture selected</div></div>
+          <div class="photo-field"><label for="parish">Parish picture</label><input id="parish" type="file" accept="image/jpeg,image/png,image/webp" data-photo-key="parish"><div class="photo-preview" data-preview="parish">No picture selected</div></div>
+        </div>
+        <div class="manager-actions"><button class="button" type="submit">Save Pictures</button><button class="button button-danger" type="button" data-reset-photos>Remove Saved Pictures</button></div>
+        <p class="manager-status" role="status" aria-live="polite"></p>
+      </form>
+      <p><strong>Important:</strong> Browser-saved pictures appear only in the browser where they were uploaded. For a public website, place approved images in <code>images/uploads</code> and publish the website files.</p>
+    </section>
+  </main>
+  <script src="js/main.js"></script>
+</body>
+</html>
