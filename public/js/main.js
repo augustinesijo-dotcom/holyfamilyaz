@@ -382,6 +382,53 @@ document.querySelectorAll('a[href="catechism.html"]').forEach((link) => {
   });
 });
 
+function createParishLifePopup() {
+  const panel = document.createElement("div");
+  panel.className = "parish-life-popup";
+  panel.setAttribute("role", "dialog");
+  panel.setAttribute("aria-labelledby", "parish-life-popup-title");
+  panel.setAttribute("aria-hidden", "true");
+  panel.innerHTML = `
+    <div class="parish-life-popup-inner">
+      <p class="eyebrow">Parish Life</p>
+      <h2 id="parish-life-popup-title">Ministries and Parish Life</h2>
+      <p>Find a ministry that fits your gifts and helps our parish pray, serve, and grow together.</p>
+      <div class="parish-life-popup-links">
+        <a href="liturgical-ministries.html"><strong>Liturgical Ministries</strong><span>Altar servers, ushers, lectors, and more →</span></a>
+        <a href="music-ministries.html"><strong>Music Ministries</strong><span>Choirs and instrumental ensembles →</span></a>
+        <a href="prayer-ministries.html"><strong>Prayer Ministries</strong><span>Adoration, Legion of Mary, and prayer groups →</span></a>
+        <a href="service-ministries.html"><strong>Service Ministries</strong><span>St. Vincent de Paul and parish outreach →</span></a>
+        <a href="safe-environment.html"><strong>Safe Environment</strong><span>Protection, training, and diocesan resources →</span></a>
+        <a href="contact.html"><strong>Interested in Joining?</strong><span>Open the ministry registration form →</span></a>
+      </div>
+    </div>`;
+
+  const header = document.querySelector(".site-header");
+  (header || document.body).appendChild(panel);
+  panel.addEventListener("click", (event) => {
+    if (!event.target.closest("a")) {
+      window.location.assign("index.html");
+    }
+  });
+  return panel;
+}
+
+const parishLifePopup = createParishLifePopup();
+
+document.querySelectorAll('a[href="ministries.html"]').forEach((link) => {
+  if (link.textContent.trim() !== "Parish Life") return;
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    if (parishLifePopup.getAttribute("aria-hidden") === "true") {
+      parishLifePopup.setAttribute("aria-hidden", "false");
+      parishLifePopup.classList.add("open");
+      link.setAttribute("aria-expanded", "true");
+    } else {
+      window.location.assign("index.html");
+    }
+  });
+});
+
 function applySavedPhotos() {
   try {
     document.querySelectorAll("[data-photo]").forEach((element) => {
