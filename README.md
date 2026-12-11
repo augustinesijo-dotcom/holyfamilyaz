@@ -1,47 +1,105 @@
-# Holy Family parish website
+# Holy Family Next.js website
 
-A responsive, multipage static website for Holy Family Syro-Malabar Catholic Church. The site uses original copy and local image slots; it does not bundle text or images from the reference websites.
+A static Next.js website for Holy Family Syro-Malabar Catholic Church with Firebase-backed page text, image uploads, and an admin-only dashboard.
 
-## Pages
+## Features
 
-- `public/index.html` — home
-- `public/about.html` — parish history
-- `public/services.html` — church services and sacraments
-- `public/ministries.html` — parish ministries
-- `public/catechism.html` — formation
-- `public/i-am-new.html` — I Am New landing page
-- `public/welcome.html` — pastor welcome
-- `public/registration.html` — Catholic parish registration application
-- `public/how-do-i.html` — sacramental and parish guidance menu
-- `public/baptism.html` — child baptism guidance
-- `public/holy-communion.html` — Holy Communion preparation guidance
-- `public/marriage.html` — marriage preparation guidance
-- `public/funeral.html` — funeral preparation guidance
-- `public/giving.html` — giving
-- `public/contact.html` — contact and visitor information
+- Fixed navigation and page structure
+- Firestore-managed text content for every public page
+- Google Cloud Storage uploads through Firebase Storage
+- Firebase Authentication with admin custom claims
+- Static export for Firebase Hosting
+- Responsive public pages and admin dashboard
 
-## Manage parish pictures
+## Local setup
 
-Open `public/photo-manager.html` to select a church logo and ten parish pictures. The browser stores them locally and applies them to the homepage. For a public deployment, use approved pictures and publish the website files.
-
-The current church logo is stored at `public/images/logo.svg`. Upload guidance is available in `public/images/uploads/README.txt`.
-
-## Preview locally
-
-Open `public/index.html` in a browser, or serve the project folder with any static file server. Use the site navigation to move between pages. No build step or npm dependencies are required.
-
-## Deploy with Firebase Hosting on Google Cloud
-
-1. Create or select a Google Cloud project and enable Firebase for it in the [Firebase console](https://console.firebase.google.com/).
-2. Install the Firebase CLI, sign in, and deploy from this folder:
+1. Install dependencies:
 
    ```sh
-   npm install -g firebase-tools
-   firebase login
-   firebase use --add
-   firebase deploy --only hosting
+   npm install
    ```
 
-3. Use the Hosting URL shown after deployment. To connect a custom domain, add it in Firebase Hosting and follow its DNS instructions.
+2. Copy `.env.example` to `.env.local` and add your Firebase web app values:
 
-Before publishing, confirm the parish's current worship schedule and contact details, then update `public/services.html` and `public/contact.html`. Add current bulletin links and event dates to `public/events.html`.
+   ```sh
+   cp .env.example .env.local
+   ```
+
+3. Run the development server:
+
+   ```sh
+   npm run dev
+   ```
+
+4. Open `http://localhost:3000/admin` for the dashboard.
+
+## Firebase setup
+
+Create a Firebase project and enable:
+
+- Authentication with Email/Password
+- Cloud Firestore
+- Firebase Storage
+
+Add your Firebase web configuration values to `.env.local`.
+
+Deploy the rules:
+
+```sh
+firebase deploy --only firestore:rules,storage
+```
+
+## Admin-only access
+
+The dashboard checks the Firebase Auth custom claim `admin: true`. Set the claim with a Firebase Admin service account:
+
+```sh
+export GOOGLE_APPLICATION_CREDENTIALS=/absolute/path/to/service-account.json
+npm run set-admin -- admin@example.com
+```
+
+Or pass a Firebase UID:
+
+```sh
+npm run set-admin -- <firebase-user-uid>
+```
+
+The user must sign out and sign in again after the claim is added.
+
+## Editing content
+
+Open `/admin`, sign in with an admin account, select a page, edit its fields, and choose **Save Page**.
+
+Page content is stored in Firestore:
+
+- `siteContent/<page-slug>`
+
+The public pages read those documents and fall back to the built-in defaults if a document does not exist.
+
+## Uploading images
+
+The dashboard uploads images to Firebase Storage under `site-images/<asset-key>/`.
+
+Upload a logo, parish photo, or homepage hero images. Asset URLs are stored in:
+
+- `siteAssets/assets`
+
+The public header and homepage read those URLs.
+
+## Build and deploy
+
+Create the static export:
+
+```sh
+npm run build
+```
+
+The static website is generated in `out/`.
+
+Deploy Firebase Hosting:
+
+```sh
+firebase deploy --only hosting
+```
+
+`firebase.json` uses `out/` as the Hosting public directory.

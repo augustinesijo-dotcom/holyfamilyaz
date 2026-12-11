@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="title desc">
+  <title id="title">Holy Family Syro-Malabar Catholic Church logo</title>
+  <desc id="desc">Blue circular church emblem with a cross and the initials HF</desc>
+  <circle cx="60" cy="60" r="56" fill="#ffffff" stroke="#0088cc" stroke-width="6"/>
+  <circle cx="60" cy="60" r="46" fill="#00679b"/>
+  <path d="M55 19h10v20h20v10H65v31H55V49H35V39h20z" fill="#ffffff"/>
+  <path d="M43 83h34v7H43z" fill="#83c7ea"/>
+  <text x="60" y="106" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-size="18" font-weight="700">HF</text>
+</svg>
