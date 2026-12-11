@@ -164,11 +164,112 @@ function createHowPopup() {
 
 const howPopup = createHowPopup();
 
+const howDetails = {
+  "baptism.html": {
+    title: "How do I get my child baptized?",
+    intro: "We welcome families preparing for the Sacrament of Baptism.",
+    items: [
+      "Contact the parish office before choosing a baptism date.",
+      "Confirm the child’s legal name and birth information.",
+      "Discuss godparent requirements and preparation sessions.",
+      "Ask about certificates if the child is baptized at a home church in India."
+    ]
+  },
+  "holy-communion.html": {
+    title: "How do I prepare for Holy Communion?",
+    intro: "Preparation for First Holy Communion at our church or a home church in India.",
+    items: [
+      "At Holy Family, contact the parish for catechism enrollment and schedule.",
+      "For a home church in India, contact that parish for its preparation program.",
+      "Ask which baptism and parish records are required.",
+      "Confirm the receiving parish before completing preparation."
+    ]
+  },
+  "marriage.html": {
+    title: "How do I get married in our church?",
+    intro: "Marriage preparation at Holy Family or at a home church in India.",
+    items: [
+      "Contact the parish as early as possible before choosing a wedding date.",
+      "Discuss the preparation process and required documents.",
+      "For a home church in India, ask about local requirements and records.",
+      "Confirm the role of both parishes before the wedding."
+    ]
+  },
+  "funeral.html": {
+    title: "How do I prepare for a funeral?",
+    intro: "Our parish offers pastoral support and help planning a Catholic funeral.",
+    items: [
+      "Call the parish office as soon as possible.",
+      "Provide the deceased person’s name and family contact.",
+      "Share the funeral home, cemetery, and preferred date when known.",
+      "Discuss readings, music, family participation, and pastoral needs."
+    ]
+  }
+};
+
+function closeHowPopups() {
+  howPopup.setAttribute("aria-hidden", "true");
+  howPopup.classList.remove("open");
+  aboutPopup.setAttribute("aria-hidden", "true");
+  aboutPopup.classList.remove("open");
+  newPopup.setAttribute("aria-hidden", "true");
+  newPopup.classList.remove("open");
+  document.querySelectorAll(".how-detail-popup").forEach((panel) => {
+    panel.setAttribute("aria-hidden", "true");
+    panel.classList.remove("open");
+  });
+}
+
+function createHowDetailPopup(page, detail) {
+  const panel = document.createElement("div");
+  panel.className = "how-detail-popup";
+  panel.dataset.page = page;
+  panel.setAttribute("role", "dialog");
+  panel.setAttribute("aria-labelledby", `how-detail-${page.replace(".html", "")}`);
+  panel.setAttribute("aria-hidden", "true");
+  panel.innerHTML = `
+    <div class="how-detail-inner">
+      <p class="eyebrow">How Do I?</p>
+      <h2 id="how-detail-${page.replace(".html", "")}">${detail.title}</h2>
+      <p>${detail.intro}</p>
+      <ul>${detail.items.map((item) => `<li>${item}</li>`).join("")}</ul>
+      <div class="how-detail-actions">
+        <a class="button" href="${page}">Open Full Page</a>
+        <a class="text-link" href="contact.html">Contact the Parish →</a>
+      </div>
+    </div>`;
+
+  const header = document.querySelector(".site-header");
+  (header || document.body).appendChild(panel);
+  panel.addEventListener("click", (event) => {
+    if (!event.target.closest("a")) {
+      window.location.assign("index.html");
+    }
+  });
+  return panel;
+}
+
+const howDetailPopups = Object.fromEntries(
+  Object.entries(howDetails).map(([page, detail]) => [page, createHowDetailPopup(page, detail)])
+);
+
+howPopup.addEventListener("click", (event) => {
+  const option = event.target.closest(".how-popup-links a");
+  if (!option) return;
+  event.preventDefault();
+  const page = option.getAttribute("href");
+  closeHowPopups();
+  const detail = howDetailPopups[page];
+  detail.setAttribute("aria-hidden", "false");
+  detail.classList.add("open");
+});
+
 document.querySelectorAll('a[href="how-do-i.html"]').forEach((link) => {
   if (link.textContent.trim() !== "How Do I?") return;
   link.addEventListener("click", (event) => {
     event.preventDefault();
     if (howPopup.getAttribute("aria-hidden") === "true") {
+      closeHowPopups();
       howPopup.setAttribute("aria-hidden", "false");
       howPopup.classList.add("open");
       link.setAttribute("aria-expanded", "true");

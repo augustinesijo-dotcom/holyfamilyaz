@@ -179,6 +179,15 @@ a { color: var(--blue); }
 .how-popup-links a { padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.5); color: #fff; text-decoration: none; }
 .how-popup-links strong, .how-popup-links span { display: block; }
 .how-popup-links span { margin-top: 4px; font-size: .88rem; }
+.how-detail-popup { position: absolute; top: 100%; left: 0; z-index: 110; display: none; width: 100%; overflow-y: auto; border: 0; background: var(--blue); color: #fff; box-shadow: 0 18px 60px rgba(0,0,0,.35); }
+.how-detail-popup.open { display: block; }
+.how-detail-inner { width: min(960px, calc(100% - 40px)); margin-inline: auto; padding: 24px 0 30px; }
+.how-detail-popup h2 { margin: 0 0 10px; color: #fff; font-family: Georgia, serif; font-size: 2.4rem; }
+.how-detail-popup p, .how-detail-popup li { color: #fff; }
+.how-detail-popup ul { margin: 18px 0; padding-left: 22px; }
+.how-detail-actions { display: flex; align-items: center; gap: 22px; margin-top: 22px; }
+.how-detail-actions .button { margin-top: 0; }
+.how-detail-actions .text-link { color: #fff; }
 .new-popup-inner { width: min(960px, calc(100% - 40px)); margin-inline: auto; padding: 24px 0 30px; }
 .welcome-popup-grid { display: grid; grid-template-columns: 1.35fr .65fr; gap: 35px; align-items: start; }
 .welcome-popup-main h2 { max-width: 720px; margin: 0 0 12px; color: #fff; font-family: Georgia, serif; font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.15; }
