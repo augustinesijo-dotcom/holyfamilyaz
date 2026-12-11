@@ -279,6 +279,54 @@ document.querySelectorAll('a[href="how-do-i.html"]').forEach((link) => {
   });
 });
 
+function createSacramentsPopup() {
+  const panel = document.createElement("div");
+  panel.className = "sacraments-popup";
+  panel.setAttribute("role", "dialog");
+  panel.setAttribute("aria-labelledby", "sacraments-popup-title");
+  panel.setAttribute("aria-hidden", "true");
+  panel.innerHTML = `
+    <div class="sacraments-popup-inner">
+      <p class="eyebrow">Sacraments</p>
+      <h2 id="sacraments-popup-title">Sacraments of the Church</h2>
+      <p>Select a sacrament to view preparation information.</p>
+      <div class="sacraments-popup-links">
+        <a href="infant-baptism.html"><strong>Infant Baptism</strong><span>Preparation for baptism →</span></a>
+        <a href="eucharist.html"><strong>Eucharist</strong><span>First Holy Communion →</span></a>
+        <a href="reconciliation.html"><strong>Reconciliation</strong><span>Confession and preparation →</span></a>
+        <a href="confirmation.html"><strong>Confirmation</strong><span>Confirmation preparation →</span></a>
+        <a href="holy-orders.html"><strong>Holy Orders</strong><span>Vocational discernment →</span></a>
+        <a href="matrimony.html"><strong>Matrimony</strong><span>Marriage preparation →</span></a>
+        <a href="anointing.html"><strong>Anointing of the Sick</strong><span>Pastoral care and anointing →</span></a>
+      </div>
+    </div>`;
+
+  const header = document.querySelector(".site-header");
+  (header || document.body).appendChild(panel);
+  panel.addEventListener("click", (event) => {
+    if (!event.target.closest("a")) {
+      window.location.assign("index.html");
+    }
+  });
+  return panel;
+}
+
+const sacramentsPopup = createSacramentsPopup();
+
+document.querySelectorAll('a[href="services.html#sacraments"]').forEach((link) => {
+  if (link.textContent.trim() !== "Sacraments") return;
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    if (sacramentsPopup.getAttribute("aria-hidden") === "true") {
+      sacramentsPopup.setAttribute("aria-hidden", "false");
+      sacramentsPopup.classList.add("open");
+      link.setAttribute("aria-expanded", "true");
+    } else {
+      window.location.assign("index.html");
+    }
+  });
+});
+
 function applySavedPhotos() {
   try {
     document.querySelectorAll("[data-photo]").forEach((element) => {
