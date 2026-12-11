@@ -170,6 +170,15 @@ a { color: var(--blue); }
 .about-popup-columns a { color: #fff; font-weight: 700; text-decoration: none; }
 .new-popup { position: absolute; top: 100%; left: 0; z-index: 100; display: none; width: 100%; max-height: calc(100vh - 210px); overflow-y: auto; border: 0; background: var(--blue); color: #fff; box-shadow: 0 18px 60px rgba(0,0,0,.35); }
 .new-popup.open { display: block; }
+.how-popup { position: absolute; top: 100%; left: 0; z-index: 100; display: none; width: 100%; overflow-y: auto; border: 0; background: var(--blue); color: #fff; box-shadow: 0 18px 60px rgba(0,0,0,.35); }
+.how-popup.open { display: block; }
+.how-popup-inner { width: min(960px, calc(100% - 40px)); margin-inline: auto; padding: 24px 0 30px; }
+.how-popup h2 { margin: 0 0 8px; color: #fff; font-family: Georgia, serif; font-size: 2.4rem; }
+.how-popup p:not(.eyebrow) { color: #fff; }
+.how-popup-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 35px; margin-top: 20px; }
+.how-popup-links a { padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.5); color: #fff; text-decoration: none; }
+.how-popup-links strong, .how-popup-links span { display: block; }
+.how-popup-links span { margin-top: 4px; font-size: .88rem; }
 .new-popup-inner { width: min(960px, calc(100% - 40px)); margin-inline: auto; padding: 24px 0 30px; }
 .welcome-popup-grid { display: grid; grid-template-columns: 1.35fr .65fr; gap: 35px; align-items: start; }
 .welcome-popup-main h2 { max-width: 720px; margin: 0 0 12px; color: #fff; font-family: Georgia, serif; font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.15; }
@@ -220,6 +229,7 @@ a { color: var(--blue); }
   .about-popup-columns { grid-template-columns: 1fr; }
   .form-grid { grid-template-columns: 1fr; }
   .welcome-popup-grid { grid-template-columns: 1fr; gap: 25px; }
+  .how-popup-links { grid-template-columns: 1fr; }
   .form-wide { grid-column: auto; }
   .ministry-card p { min-height: auto; }
   .news-actions { flex-direction: column; align-items: center; }

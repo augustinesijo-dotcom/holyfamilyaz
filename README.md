@@ -12,6 +12,11 @@ A responsive, multipage static website for Holy Family Syro-Malabar Catholic Chu
 - `public/i-am-new.html` — I Am New landing page
 - `public/welcome.html` — pastor welcome
 - `public/registration.html` — Catholic parish registration application
+- `public/how-do-i.html` — sacramental and parish guidance menu
+- `public/baptism.html` — child baptism guidance
+- `public/holy-communion.html` — Holy Communion preparation guidance
+- `public/marriage.html` — marriage preparation guidance
+- `public/funeral.html` — funeral preparation guidance
 - `public/giving.html` — giving
 - `public/contact.html` — contact and visitor information
 

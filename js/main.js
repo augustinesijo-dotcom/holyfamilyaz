@@ -133,6 +133,51 @@ document.querySelectorAll('a[href="i-am-new.html"]').forEach((link) => {
   });
 });
 
+function createHowPopup() {
+  const panel = document.createElement("div");
+  panel.className = "how-popup";
+  panel.setAttribute("role", "dialog");
+  panel.setAttribute("aria-labelledby", "how-popup-title");
+  panel.setAttribute("aria-hidden", "true");
+  panel.innerHTML = `
+    <div class="how-popup-inner">
+      <p class="eyebrow">Parish Guidance</p>
+      <h2 id="how-popup-title">How Do I?</h2>
+      <p>Choose a sacramental or parish preparation topic to see the next steps.</p>
+      <div class="how-popup-links">
+        <a href="baptism.html"><strong>How do I get my child baptized?</strong><span>Learn about baptism preparation →</span></a>
+        <a href="holy-communion.html"><strong>How do I prepare for Holy Communion?</strong><span>Our church or a home church in India →</span></a>
+        <a href="marriage.html"><strong>How do I get married in our church?</strong><span>Our church or a home church in India →</span></a>
+        <a href="funeral.html"><strong>How do I prepare for a funeral?</strong><span>Pastoral and parish preparation →</span></a>
+      </div>
+    </div>`;
+
+  const header = document.querySelector(".site-header");
+  (header || document.body).appendChild(panel);
+  panel.addEventListener("click", (event) => {
+    if (!event.target.closest("a")) {
+      window.location.assign("index.html");
+    }
+  });
+  return panel;
+}
+
+const howPopup = createHowPopup();
+
+document.querySelectorAll('a[href="how-do-i.html"]').forEach((link) => {
+  if (link.textContent.trim() !== "How Do I?") return;
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    if (howPopup.getAttribute("aria-hidden") === "true") {
+      howPopup.setAttribute("aria-hidden", "false");
+      howPopup.classList.add("open");
+      link.setAttribute("aria-expanded", "true");
+    } else {
+      window.location.assign("index.html");
+    }
+  });
+});
+
 function applySavedPhotos() {
   try {
     document.querySelectorAll("[data-photo]").forEach((element) => {
