@@ -327,6 +327,66 @@ document.querySelectorAll('a[href="services.html#sacraments"]').forEach((link) =
   });
 });
 
+function createFormationPopup() {
+  const panel = document.createElement("div");
+  panel.className = "formation-popup";
+  panel.setAttribute("role", "dialog");
+  panel.setAttribute("aria-labelledby", "formation-popup-title");
+  panel.setAttribute("aria-hidden", "true");
+  panel.innerHTML = `
+    <div class="formation-popup-inner">
+      <p class="eyebrow">Formation</p>
+      <h2 id="formation-popup-title">Faith Formation</h2>
+      <p>Explore religious education and formation for children, youth, and adults.</p>
+      <div class="formation-popup-columns">
+        <section>
+          <h3>Religious Education for Children</h3>
+          <a href="religious-education.html"><strong>About Religious Education</strong><span>Children’s catechism and faith formation →</span></a>
+          <a href="religious-education-volunteer.html"><strong>Volunteer</strong><span>Serve as a catechist or helper →</span></a>
+        </section>
+        <section>
+          <h3>Educación Religiosa para Niños</h3>
+          <a href="religious-education-es.html"><strong>Sobre Educación Religiosa</strong><span>Formación religiosa para niños →</span></a>
+          <a href="religious-education-volunteer-es.html"><strong>Voluntario</strong><span>Sirva como catequista o ayudante →</span></a>
+        </section>
+        <section>
+          <h3>Youth Formation</h3>
+          <a href="middle-school-youth.html"><strong>Middle School Youth Ministry</strong><span>Faith, fellowship, and service →</span></a>
+          <a href="high-school-youth.html"><strong>High School Youth Ministry</strong><span>Discipleship for teens →</span></a>
+        </section>
+        <section>
+          <h3>Adult Formation</h3>
+          <a href="adult-formation.html"><strong>Adult Formation</strong><span>Scripture, theology, and lifelong learning →</span></a>
+        </section>
+      </div>
+    </div>`;
+
+  const header = document.querySelector(".site-header");
+  (header || document.body).appendChild(panel);
+  panel.addEventListener("click", (event) => {
+    if (!event.target.closest("a")) {
+      window.location.assign("index.html");
+    }
+  });
+  return panel;
+}
+
+const formationPopup = createFormationPopup();
+
+document.querySelectorAll('a[href="catechism.html"]').forEach((link) => {
+  if (link.textContent.trim() !== "Formation") return;
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    if (formationPopup.getAttribute("aria-hidden") === "true") {
+      formationPopup.setAttribute("aria-hidden", "false");
+      formationPopup.classList.add("open");
+      link.setAttribute("aria-expanded", "true");
+    } else {
+      window.location.assign("index.html");
+    }
+  });
+});
+
 function applySavedPhotos() {
   try {
     document.querySelectorAll("[data-photo]").forEach((element) => {
