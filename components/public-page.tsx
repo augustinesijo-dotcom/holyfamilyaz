@@ -31,6 +31,7 @@ export function PublicPage({ slug }: { slug: PageSlug }) {
   const [content, setContent] = useState<PageContent>(defaults);
   const [assets, setAssets] = useState<SiteAssets>({});
   const [error, setError] = useState("");
+  const [currentSlide, setCurrentSlide] = useState(0);
 
   useEffect(() => {
     const services = getFirebaseServices();
@@ -72,6 +73,18 @@ export function PublicPage({ slug }: { slug: PageSlug }) {
     assets.hero10
   ].filter((image): image is string => Boolean(image));
 
+  useEffect(() => {
+    if (heroImages.length < 2) return;
+    const timer = window.setInterval(() => {
+      setCurrentSlide((slide) => (slide + 1) % heroImages.length);
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, [heroImages.length]);
+
+  function selectSlide(index: number) {
+    setCurrentSlide(index);
+  }
+
   return (
     <main id="main">
       {error && <p className="content-error" role="alert">{error}</p>}
@@ -82,7 +95,7 @@ export function PublicPage({ slug }: { slug: PageSlug }) {
               {heroImages.map((image, index) => (
                 <span
                   key={image}
-                  className={`hero-slide ${index === 0 ? "active" : ""}`}
+                  className={`hero-slide ${index === currentSlide ? "active" : ""}`}
                   style={{ backgroundImage: `url("${image}")` }}
                 />
               ))}
@@ -94,6 +107,24 @@ export function PublicPage({ slug }: { slug: PageSlug }) {
             <h1>{content.title}</h1>
             <p>{content.intro}</p>
           </div>
+          {heroImages.length > 1 && (
+            <div className="hero-controls" aria-label="Hero image controls">
+              <button type="button" aria-label="Previous hero image" onClick={() => selectSlide((currentSlide - 1 + heroImages.length) % heroImages.length)}>‹</button>
+              <div className="hero-dots">
+                {heroImages.map((image, index) => (
+                  <button
+                    key={image}
+                    type="button"
+                    className={index === currentSlide ? "active" : undefined}
+                    aria-label={`Show hero image ${index + 1}`}
+                    aria-current={index === currentSlide ? "true" : undefined}
+                    onClick={() => selectSlide(index)}
+                  />
+                ))}
+              </div>
+              <button type="button" aria-label="Next hero image" onClick={() => selectSlide((currentSlide + 1) % heroImages.length)}>›</button>
+            </div>
+          )}
         </section>
       ) : (
         <section className="page-hero">

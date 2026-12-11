@@ -40,7 +40,6 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="address-banner">
         <div className="address-banner-inner">
-          <Link href="/photo-manager">Manage Photos</Link>
           <Link href="/contact#find-us">3221 N 24th Street, Phoenix, AZ 85016</Link>
         </div>
       </div>

@@ -1,6 +1,6 @@
 :root {
-  --blue: #0088cc;
-  --blue-dark: #00679b;
+  --blue: #33479C;
+  --blue-dark: #2F3F96;
   --sky: #83c7ea;
   --ink: #26313d;
   --muted: #65727e;
@@ -16,7 +16,7 @@ a { color: var(--blue); }
 button, input, textarea, select { font: inherit; }
 .site-header { position: relative; z-index: 20; background: var(--blue); box-shadow: 0 2px 12px rgba(0,103,155,.12); }
 .address-banner { background: var(--blue-dark); }
-.address-banner-inner { display: flex; justify-content: space-between; align-items: center; min-height: 34px; padding-inline: 24px; }
+.address-banner-inner { display: flex; justify-content: flex-end; align-items: center; min-height: 34px; padding-inline: 24px; }
 .address-banner a { color: #fff; text-decoration: none; font-size: .85rem; }
 .nav { display: block; width: 100%; }
 .brand { display: flex; align-items: center; justify-content: flex-start; gap: 14px; min-height: 140px; padding: 20px 24px; color: #fff; text-decoration: none; background: var(--blue); }
@@ -35,6 +35,11 @@ button, input, textarea, select { font: inherit; }
 .hero-slide { opacity: 0; background-position: center; background-size: cover; transition: opacity 1s ease; }
 .hero-slide.active { opacity: 1; }
 .hero-overlay { background: linear-gradient(90deg, rgba(0,0,0,.58), rgba(0,0,0,.18)); }
+.hero-controls { position: absolute; z-index: 3; right: 0; bottom: 24px; left: 0; display: flex; justify-content: center; align-items: center; gap: 14px; }
+.hero-controls > button { width: 38px; height: 38px; border: 1px solid #fff; border-radius: 50%; background: rgba(0,0,0,.28); color: #fff; font-size: 1.5rem; cursor: pointer; }
+.hero-dots { display: flex; gap: 8px; }
+.hero-dots button { width: 10px; height: 10px; padding: 0; border: 1px solid #fff; border-radius: 50%; background: transparent; cursor: pointer; }
+.hero-dots button.active { background: #fff; }
 .hero-content { position: relative; z-index: 2; width: min(1120px, calc(100% - 40px)); margin-inline: auto; padding-block: 90px; }
 .hero h1 { max-width: 900px; margin: 8px 0 15px; color: #fff; font-family: Georgia, serif; font-size: clamp(3.6rem, 7vw, 6.2rem); line-height: 1.02; text-shadow: 0 3px 18px rgba(0,0,0,.45); }
 .hero-content > p:not(.eyebrow) { max-width: 680px; font-size: 1.2rem; }
