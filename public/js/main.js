@@ -345,11 +345,6 @@ function createFormationPopup() {
           <a href="religious-education-volunteer.html"><strong>Volunteer</strong><span>Serve as a catechist or helper →</span></a>
         </section>
         <section>
-          <h3>Educación Religiosa para Niños</h3>
-          <a href="religious-education-es.html"><strong>Sobre Educación Religiosa</strong><span>Formación religiosa para niños →</span></a>
-          <a href="religious-education-volunteer-es.html"><strong>Voluntario</strong><span>Sirva como catequista o ayudante →</span></a>
-        </section>
-        <section>
           <h3>Youth Formation</h3>
           <a href="middle-school-youth.html"><strong>Middle School Youth Ministry</strong><span>Faith, fellowship, and service →</span></a>
           <a href="high-school-youth.html"><strong>High School Youth Ministry</strong><span>Discipleship for teens →</span></a>
