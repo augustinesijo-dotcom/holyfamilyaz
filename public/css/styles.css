@@ -32,6 +32,8 @@ a { color: var(--blue); }
 .nav-menu a:hover, .nav-menu a.active { background: var(--blue-dark); }
 .nav-menu a.facebook-link { display: grid; place-items: center; width: 46px; padding: 0; }
 .facebook-icon { display: grid; place-items: center; width: 25px; height: 25px; border: 2px solid #fff; border-radius: 50%; font-family: Arial, sans-serif; font-size: 1.1rem; font-weight: 800; line-height: 1; }
+.nav-menu a.facebook-link { display: grid; place-items: center; width: 46px; padding: 0; }
+.facebook-icon { display: grid; place-items: center; width: 25px; height: 25px; border: 2px solid #fff; border-radius: 50%; font-family: Arial, sans-serif; font-size: 1.1rem; font-weight: 800; line-height: 1; }
 
 .hero { position: relative; display: grid; align-items: center; min-height: 560px; overflow: hidden; color: #fff; background: #3a6f91; }
 .hero-slides, .hero-slide, .hero-overlay { position: absolute; inset: 0; }
@@ -231,6 +233,16 @@ a { color: var(--blue); }
 .registration-actions { display: flex; align-items: center; gap: 18px; margin-top: 20px; }
 .registration-actions .button { margin-top: 0; }
 .registration-status { margin: 0; font-weight: 700; }
+.ministry-directory { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.ministry-directory section { padding: 28px; border-top: 3px solid var(--blue); background: var(--cream); }
+.ministry-directory h2 { margin-top: 0; font-family: Georgia, serif; }
+.ministry-directory ul { margin: 0; padding: 0; list-style: none; }
+.ministry-directory li { padding: 9px 0; border-bottom: 1px solid var(--line); }
+.ministry-directory a { font-weight: 700; text-decoration: none; }
+.ministry-registration { margin-top: 45px; padding: 35px; background: var(--blue); color: #fff; text-align: center; }
+.ministry-registration h2 { margin-top: 0; font-family: Georgia, serif; }
+.ministry-registration p { margin-bottom: 20px; }
+.ministry-registration .button { background: #fff; color: var(--blue-dark); }
 
 @media (max-width: 900px) {
   .nav { min-height: 78px; }
@@ -256,6 +268,7 @@ a { color: var(--blue); }
   .service-grid { grid-template-columns: 1fr; }
   .photo-manager-grid { grid-template-columns: 1fr; }
   .about-popup-columns { grid-template-columns: 1fr; }
+  .ministry-directory { grid-template-columns: 1fr; }
   .form-grid { grid-template-columns: 1fr; }
   .welcome-popup-grid { grid-template-columns: 1fr; gap: 25px; }
   .how-popup-links { grid-template-columns: 1fr; }
